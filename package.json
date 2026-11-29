@@ -1,0 +1,55 @@
+{
+  "name": "@oxemis/oxibounce",
+  "version": "1.0.0",
+  "description": "Official client of the OxiBounce API (email address verification) for Node.js, Deno, Bun and edge runtimes",
+  "license": "MIT",
+  "author": "Oxemis <support@oxemis.com>",
+  "homepage": "https://github.com/oxemis/oxibounce-js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxemis/oxibounce-js.git"
+  },
+  "bugs": {
+    "email": "support@oxemis.com"
+  },
+  "keywords": [
+    "oxibounce",
+    "oxemis",
+    "email",
+    "verification",
+    "validation",
+    "bounce",
+    "api"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^7.0.2"
+  }
+}
